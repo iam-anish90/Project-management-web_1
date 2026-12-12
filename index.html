@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiteFlow | Construction Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <h2>🏗 SiteFlow</h2>
+        <p class="subtitle">CONSTRUCTION MANAGEMENT</p>
+
+        <nav>
+            <button class="nav active" data-page="dashboard">▦ Dashboard</button>
+            <button class="nav" data-page="tasks">☷ Work Planning</button>
+            <button class="nav" data-page="materials">▤ Materials</button>
+            <button class="nav" data-page="workers">♙ Workers</button>
+            <button class="nav" data-page="expenses">₹ Expenses</button>
+            <button class="nav" data-page="reports">▧ Daily Reports</button>
+        </nav>
+
+        <div class="sidebar-bottom">SiteFlow v1.0<br>Built for better construction.</div>
+    </aside>
+
+    <main class="main">
+        <header>
+            <div>
+                <p class="eyebrow">CONSTRUCTION CONTROL CENTER</p>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p class="muted">Monitor your construction project.</p>
+            </div>
+            <span class="live">● PROJECT ACTIVE</span>
+        </header>
+
+        <section id="dashboard" class="page">
+            <div class="welcome">
+                <div>
+                    <p>PROJECT OVERVIEW</p>
+                    <h2 id="projectName">My Construction Project</h2>
+                    <span id="projectLocation">Butwal, Nepal</span>
+                </div>
+                <button onclick="editProject()">Edit Project ↗</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <span>Project Budget</span>
+                    <h2 id="budget">NPR 0</h2>
+                </div>
+                <div class="stat">
+                    <span>Total Expenses</span>
+                    <h2 id="spent">NPR 0</h2>
+                </div>
+                <div class="stat">
+                    <span>Remaining Budget</span>
+                    <h2 id="remaining">NPR 0</h2>
+                </div>
+                <div class="stat">
+                    <span>Work Progress</span>
+                    <h2 id="progress">0%</h2>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="panel">
+                    <h3>Expense Overview</h3>
+                    <canvas id="expenseChart"></canvas>
+                </div>
+                <div class="panel">
+                    <h3>Project Information</h3>
+                    <div class="info"><span>Client</span><b id="client">Project Owner</b></div>
+                    <div class="info"><span>Tasks</span><b id="taskCount">0</b></div>
+                    <div class="info"><span>Workers</span><b id="workerCount">0</b></div>
+                    <div class="info"><span>Material Types</span><b id="materialCount">0</b></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tasks" class="page hidden">
+            <div class="panel">
+                <h3>Add Work Activity</h3>
+                <form id="taskForm">
+                    <input id="taskName" placeholder="Activity name" required>
+                    <input id="taskDate" type="date" required>
+                    <button>Add Activity</button>
+                </form>
+            </div>
+            <div class="panel">
+                <h3>Work Activities</h3>
+                <div id="taskList"></div>
+            </div>
+        </section>
+
+        <section id="materials" class="page hidden">
+            <div class="panel">
+                <h3>Add Material</h3>
+                <form id="materialForm">
+                    <input id="materialName" placeholder="Material name" required>
+                    <input id="materialQty" type="number" min="0.01" step="any" placeholder="Quantity" required>
+                    <input id="materialUnit" placeholder="Unit (bags, kg, m³)" required>
+                    <button>Add Material</button>
+                </form>
+            </div>
+            <div class="panel">
+                <h3>Material Inventory</h3>
+                <div id="materialList"></div>
+            </div>
+        </section>
+
+        <section id="workers" class="page hidden">
+            <div class="panel">
+                <h3>Register Worker</h3>
+                <form id="workerForm">
+                    <input id="workerName" placeholder="Worker name" required>
+                    <input id="workerRole" placeholder="Role (Mason, Helper...)" required>
+                    <input id="workerWage" type="number" min="0" placeholder="Daily wage (NPR)" required>
+                    <button>Add Worker</button>
+                </form>
+            </div>
+            <div class="panel">
+                <h3>Worker Directory</h3>
+                <div id="workerList"></div>
+            </div>
+        </section>
+
+        <section id="expenses" class="page hidden">
+            <div class="panel">
+                <h3>Record Expense</h3>
+                <form id="expenseForm">
+                    <input id="expenseTitle" placeholder="Expense description" required>
+                    <select id="expenseCategory">
+                        <option>Materials</option>
+                        <option>Labour</option>
+                        <option>Transportation</option>
+                        <option>Equipment</option>
+                        <option>Other</option>
+                    </select>
+                    <input id="expenseAmount" type="number" min="0.01" step="any" placeholder="Amount (NPR)" required>
+                    <button>Add Expense</button>
+                </form>
+            </div>
+            <div class="panel">
+                <h3>Expense Records</h3>
+                <div id="expenseList"></div>
+            </div>
+        </section>
+
+        <section id="reports" class="page hidden">
+            <div class="panel">
+                <h3>Daily Site Report</h3>
+                <form id="reportForm">
+                    <input id="reportDate" type="date" required>
+                    <textarea id="reportWork" placeholder="What work was completed today?" required></textarea>
+                    <textarea id="reportIssues" placeholder="Problems or challenges"></textarea>
+                    <textarea id="reportTomorrow" placeholder="Plan for tomorrow"></textarea>
+                    <button>Save Report</button>
+                </form>
+            </div>
+            <div class="panel">
+                <h3>Previous Reports</h3>
+                <div id="reportList"></div>
+            </div>
+        </section>
+
+        <footer>SiteFlow © 2026 · Construction Management System</footer>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
